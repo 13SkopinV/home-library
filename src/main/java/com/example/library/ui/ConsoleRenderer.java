@@ -8,13 +8,13 @@ public class ConsoleRenderer {
             System.out.println(room.getName());
 
             for (Bookcase bookcase : room.getBookcases()){
-                System.out.println("    " +bookcase.getName());
+                System.out.println("    " + bookcase.getName());
 
                 for (Bookshelf bookshelf : bookcase.getShelves()){
-                    System.out.println("         " +bookshelf.getName());
+                    System.out.println("         " + bookshelf.getName());
 
                     for (Book book : bookshelf.getBooks()){
-                        System.out.println("             " +book.getTitle() + " - " + book.getAuthor());
+                        System.out.println("             " + book.getTitle() + " - " + book.getAuthor());
                     }
                 }
             }
