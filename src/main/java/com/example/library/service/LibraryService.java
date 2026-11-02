@@ -21,7 +21,7 @@ public class LibraryService {
         return bookcase;
     }
 
-    public Bookshelf addBookshelf(Bookcase bookcase, String name){
+    public Bookshelf addBookshelf(Bookcase bookcase, String name) {
         Bookshelf bookshelf = new Bookshelf(name);
         bookcase.addShelf(bookshelf);
         return bookshelf;
@@ -47,5 +47,31 @@ public class LibraryService {
 
     public void removeBook(Bookshelf bookshelf, Book book) {
         bookshelf.getBooks().remove(book);
+    }
+
+    public void searchBook(String titleName, String AuthorBook) {
+        String lowerT = titleName.toLowerCase();
+        String lowerA = AuthorBook.toLowerCase();
+
+        boolean foundBook = false;
+        for (Room room : library.getRooms()) {
+            for (Bookcase bookcase : room.getBookcases()) {
+                for (Bookshelf bookshelf : bookcase.getShelves()) {
+                    for (Book book : bookshelf.getBooks()) {
+                        boolean title = book.getTitle().toLowerCase().contains(lowerT);
+                        boolean author = book.getAuthor().toLowerCase().contains(lowerA);
+
+                        if ((title = true)|| (author = true)) {
+                            System.out.println("Книга: " + titleName + " Автор: " + AuthorBook + "найдена!");
+                            System.out.println("Ее местоположение: " + room.getName() + " " + bookcase.getName() + " " + bookshelf.getName());
+                            System.out.println(" ");
+                            foundBook = true;
+                        } else {
+                            System.out.println("Не нашлась");
+                        }
+                    }
+                }
+            }
+        }
     }
 }
