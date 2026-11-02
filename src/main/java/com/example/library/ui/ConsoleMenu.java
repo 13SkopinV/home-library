@@ -62,7 +62,7 @@ public class ConsoleMenu {
     }
 
     private void scrBook() {
-        String title = readText("Введите название книги");
+        String title = readText("Введите название книги: ");
         String author = readText("Введите автора книги: ");
         libraryService.searchBook(title, author);
     }

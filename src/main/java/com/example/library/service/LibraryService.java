@@ -61,17 +61,18 @@ public class LibraryService {
                         boolean title = book.getTitle().toLowerCase().contains(lowerT);
                         boolean author = book.getAuthor().toLowerCase().contains(lowerA);
 
-                        if ((title = true)|| (author = true)) {
-                            System.out.println("Книга: " + titleName + " Автор: " + AuthorBook + "найдена!");
-                            System.out.println("Ее местоположение: " + room.getName() + " " + bookcase.getName() + " " + bookshelf.getName());
+                        if ((title == true) && (author == true)) {
+                            System.out.println("Книга: " + titleName + ", Автор: " + AuthorBook + " найдена!");
+                            System.out.println("Ее местоположение: " + room.getName() + " -> " + bookcase.getName() + " -> " + bookshelf.getName());
                             System.out.println(" ");
                             foundBook = true;
-                        } else {
-                            System.out.println("Не нашлась");
                         }
                     }
                 }
             }
+        }
+        if (!foundBook) {
+            System.out.println("Не нашлась");
         }
     }
 }
