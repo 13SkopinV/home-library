@@ -27,6 +27,7 @@ public class ConsoleMenu {
             System.out.println("7. УДАЛИТЬ ШКАФ");
             System.out.println("8. УДАЛИТЬ ПОЛКУ");
             System.out.println("9. УДАЛИТЬ КНИГУ");
+            System.out.println("10. ПОИСК КНИГИ");
             System.out.println("0. ВЫХОД");
             System.out.print("Выберите цифру: ");
             String input = scanner.nextLine().trim();
@@ -49,6 +50,8 @@ public class ConsoleMenu {
                 removeBookshelf();
             } else if (input.equals("9")) {
                 removeBook();
+            } else if (input.equals("10")) {
+                scrBook();
             } else if (input.equals("0")) {
                 return;
             } else {
@@ -58,6 +61,11 @@ public class ConsoleMenu {
         }
     }
 
+    private void scrBook() {
+        String title = readText("Введите название книги");
+        String author = readText("Введите автора книги: ");
+        libraryService.searchBook(title, author);
+    }
 
     private void addRoom() {
         String name = readText("Введите название комнаты: ");
@@ -148,16 +156,18 @@ public class ConsoleMenu {
     }
 
     private int readIndex(int size) {
-        System.out.print("Номер: ");
-        try {
-            int number = Integer.parseInt(scanner.nextLine().trim());
-            if (number >= 1 && number <= size) {
-                return number - 1;
+        while (true) {
+            System.out.print("Номер: ");
+            try {
+                int number = Integer.parseInt(scanner.nextLine().trim());
+                if (number >= 1 && number <= size) {
+                    return number - 1;
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Неверный номер");
             }
-        } catch (NumberFormatException e) {
-            System.out.println("Неверный номер");
+            return -1;
         }
-        return -1;
     }
 
     private Room chooseRoom() {
