@@ -32,4 +32,20 @@ public class LibraryService {
         bookshelf.addBook(book);
         return book;
     }
+
+    public void removeRoom(Room room) {
+        library.getRooms().remove(room);
+    }
+
+    public void removeBookcase(Room room, Bookcase bookcase) {
+        room.getBookcases().remove(bookcase);
+    }
+
+    public void removeBookshelf(Bookcase bookcase, Bookshelf bookshelf) {
+        bookcase.getShelves().remove(bookshelf);
+    }
+
+    public void removeBook(Bookshelf bookshelf, Book book) {
+        bookshelf.getBooks().remove(book);
+    }
 }
