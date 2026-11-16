@@ -52,4 +52,12 @@ public class LibraryJsonStorage {
 
         return GSON.fromJson(jsonString, LibraryData.class);
     }
+
+    static void saveToFile(LibraryData library, String filePath) throws IOException {
+        Path path = Path.of(filePath);
+
+        String jsonString = GSON.toJson(library);
+
+        Files.writeString(path, jsonString);
+    }
 }
