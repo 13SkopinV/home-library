@@ -1,6 +1,9 @@
-package com.example.library.service;
+package ru.vsu.cs.oop26.g131.skopin_v_v.oop_home_library.service;
 
-import com.example.library.model.*;
+import ru.vsu.cs.oop26.g131.skopin_v_v.oop_home_library.model.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class LibraryService {
     private Library library;
@@ -34,45 +37,51 @@ public class LibraryService {
     }
 
     public void removeRoom(Room room) {
-        library.getRooms().remove(room);
+        library.removeRoom(room);
     }
 
     public void removeBookcase(Room room, Bookcase bookcase) {
-        room.getBookcases().remove(bookcase);
+        room.removeBookcase(bookcase);
     }
 
     public void removeBookshelf(Bookcase bookcase, Bookshelf bookshelf) {
-        bookcase.getShelves().remove(bookshelf);
+        bookcase.removeShelf(bookshelf);
+
     }
 
     public void removeBook(Bookshelf bookshelf, Book book) {
-        bookshelf.getBooks().remove(book);
+        bookshelf.removeBook(book);
     }
 
-    public void searchBook(String titleName, String AuthorBook) {
+    public boolean takeBook(Bookshelf bookshelf, Book book) {
+        return bookshelf.takeBook(book);
+    }
+
+    public boolean returnBook(Bookshelf bookshelf, Book book) {
+        return bookshelf.returnBook(book);
+    }
+
+    public List<SearchResult> searchBook(String titleName, String AuthorBook) {
         String lowerT = titleName.toLowerCase();
         String lowerA = AuthorBook.toLowerCase();
+        List<SearchResult> results = new ArrayList<>();
 
-        boolean foundBook = false;
         for (Room room : library.getRooms()) {
             for (Bookcase bookcase : room.getBookcases()) {
-                for (Bookshelf bookshelf : bookcase.getShelves()) {
+                for (Bookshelf bookshelf : bookcase.getBookshelf()) {
                     for (Book book : bookshelf.getBooks()) {
+
                         boolean title = book.getTitle().toLowerCase().contains(lowerT);
                         boolean author = book.getAuthor().toLowerCase().contains(lowerA);
 
-                        if ((title == true) && (author == true)) {
-                            System.out.println("Книга: " + titleName + ", Автор: " + AuthorBook + " найдена!");
-                            System.out.println("Ее местоположение: " + room.getName() + " -> " + bookcase.getName() + " -> " + bookshelf.getName());
-                            System.out.println(" ");
-                            foundBook = true;
+                        if (title && author) {
+                            results.add(new SearchResult(room, bookcase, bookshelf, book));
                         }
                     }
                 }
             }
         }
-        if (!foundBook) {
-            System.out.println("Не нашлась");
-        }
+        return results;
     }
 }
+
