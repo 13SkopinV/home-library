@@ -55,11 +55,18 @@ public class LibraryService {
     }
 
     public boolean takeBook(Bookshelf bookshelf, Book book) {
+        if (bookshelf == null) return false;
         return bookshelf.takeBook(book);
     }
 
     public boolean returnBook(Bookshelf bookshelf, Book book) {
+        if (bookshelf == null) return false;
         return bookshelf.returnBook(book);
+    }
+
+    public boolean setShelfLimit(Bookshelf shelf, int maxBooks) {
+        if (shelf == null) return false;
+        return shelf.setMaxBooks(maxBooks);
     }
 
     public List<SearchResult> searchBook(String titleName, String AuthorBook) {
