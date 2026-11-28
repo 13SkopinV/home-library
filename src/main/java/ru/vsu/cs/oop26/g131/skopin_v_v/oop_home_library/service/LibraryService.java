@@ -35,21 +35,23 @@ public class LibraryService {
         return bookshelf.addBook(book) ? book : null;
     }
 
-    public void removeRoom(Room room) {
-        library.removeRoom(room);
+    public boolean removeRoom(Room room) {
+        return library.removeRoom(room);
     }
 
-    public void removeBookcase(Room room, Bookcase bookcase) {
-        room.removeBookcase(bookcase);
+    public boolean removeBookcase(Room room, Bookcase bookcase) {
+        if (room == null) return false;
+        return room.removeBookcase(bookcase);
     }
 
-    public void removeBookshelf(Bookcase bookcase, Bookshelf bookshelf) {
-        bookcase.removeShelf(bookshelf);
-
+    public boolean removeBookshelf(Bookcase bookcase, Bookshelf bookshelf) {
+        if (bookcase == null) return false;
+        return bookcase.removeShelf(bookshelf);
     }
 
-    public void removeBook(Bookshelf bookshelf, Book book) {
-        bookshelf.removeBook(book);
+    public boolean removeBook(Bookshelf bookshelf, Book book) {
+        if (bookshelf == null) return false;
+        return bookshelf.removeBook(book);
     }
 
     public boolean takeBook(Bookshelf bookshelf, Book book) {
