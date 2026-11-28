@@ -14,26 +14,25 @@ public class LibraryService {
 
     public Room addRoom(String name) {
         Room room = new Room(name);
-        library.addRoom(room);
-        return room;
+        return library.addRoom(room) ? room : null;
     }
 
     public Bookcase addBookcase(Room room, String name) {
+        if (room == null) return null;
         Bookcase bookcase = new Bookcase(name);
-        room.addBookcase(bookcase);
-        return bookcase;
+        return room.addBookcase(bookcase) ? bookcase : null;
     }
 
     public Bookshelf addBookshelf(Bookcase bookcase, String name) {
+        if (bookcase == null) return null;
         Bookshelf bookshelf = new Bookshelf(name);
-        bookcase.addShelf(bookshelf);
-        return bookshelf;
+        return bookcase.addShelf(bookshelf) ? bookshelf : null;
     }
 
     public Book addBook(Bookshelf bookshelf, String title, String author) {
+        if (bookshelf == null) return null;
         Book book = new Book(title, author);
-        bookshelf.addBook(book);
-        return book;
+        return bookshelf.addBook(book) ? book : null;
     }
 
     public void removeRoom(Room room) {
