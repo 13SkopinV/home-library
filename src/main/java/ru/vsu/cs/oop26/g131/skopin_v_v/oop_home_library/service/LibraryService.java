@@ -69,6 +69,20 @@ public class LibraryService {
         return shelf.setMaxBooks(maxBooks);
     }
 
+    public boolean setBookcaseLimit(Bookcase bookcase, int maxShelves) {
+        if (bookcase == null) return false;
+        return bookcase.setMaxShelves(maxShelves);
+    }
+
+    public boolean setRoomLimit(Room room, int maxBookcases) {
+        if (room == null) return false;
+        return room.setMaxBookcases(maxBookcases);
+    }
+
+    public boolean setLibraryLimit(int maxRooms) {
+        return library.setMaxRooms(maxRooms);
+    }
+
     public List<SearchResult> searchBook(String titleName, String AuthorBook) {
         String lowerT = titleName.toLowerCase();
         String lowerA = AuthorBook.toLowerCase();
